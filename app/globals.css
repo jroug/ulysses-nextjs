@@ -1435,24 +1435,32 @@ figcaption {
 .book-now-content.booking-v2-content > .contact-form { margin-top: 0; }
 .booking-v2-form .contact-form-error:empty { display: none; }
 
-/* Small, first-party accessibility controls; Cookiebot retains its own privacy control. */
-.accessibility-trigger { position: fixed; left: 16px; bottom: 56px; z-index: 1000; display: grid; place-items: center; width: 30px; height: 30px; padding: 4px; border: 1px solid #fff; border-radius: 50%; background: #075264; color: #fff; box-shadow: 0 2px 8px #0004; }
-.accessibility-trigger svg { width: 21px; height: 21px; }
-.accessibility-panel { position: fixed; inset: auto auto 58px 16px; margin: 0; width: 320px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 90px); overflow: auto; padding: 20px; border: 1px solid #cbd9dc; border-radius: 8px; background: #fff; color: #172f34; box-shadow: 0 10px 40px #0003; font: 14px/1.5 Lato, sans-serif; }
+/* A 30px visual control with a larger click target, separated from Cookiebot. */
+.accessibility-trigger { position: fixed; left: max(8px, env(safe-area-inset-left)); bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 1000; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
+.accessibility-trigger::before { content: ''; position: absolute; width: 30px; height: 30px; border: 1.5px solid #fff; border-radius: 50%; background: #075264; box-shadow: 0 2px 8px #001c4050; box-sizing: border-box; }
+.accessibility-trigger svg { position: relative; width: 22px; height: 22px; }
+.accessibility-trigger:hover::before { background: #003e4e; }
+.accessibility-trigger-label { position: absolute; left: 48px; padding: 6px 11px; border-radius: 4px; background: #075264; color: #fff; font: 13px/1.5 Lato, sans-serif; white-space: nowrap; visibility: hidden; opacity: 0; pointer-events: none; }
+.accessibility-trigger:hover .accessibility-trigger-label, .accessibility-trigger:focus-visible .accessibility-trigger-label { visibility: visible; opacity: 1; }
+.accessibility-panel { position: fixed; inset: auto auto calc(136px + env(safe-area-inset-bottom)) 16px; margin: 0; width: 330px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 160px); overflow: auto; padding: 0 20px 20px; border: 1px solid #d5e0e2; border-radius: 12px; background: #fff; color: #172f34; box-shadow: 0 16px 48px #001b3040; font: 14px/1.5 Lato, sans-serif; }
 .accessibility-panel::backdrop { background: #001b3033; }
-.accessibility-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.accessibility-panel-heading h2 { margin: 0; font-size: 19px; font-weight: 700; }
-.accessibility-panel-heading button { background: transparent; border: 0; color: inherit; font-size: 26px; width: 36px; height: 36px; padding: 0; }
-.accessibility-panel > p { margin: 8px 0 18px; }
-.accessibility-text-control { margin-bottom: 12px; }
-.accessibility-text-control > span { display: block; margin-bottom: 8px; }
-.accessibility-text-control [role='group'] { display: flex; align-items: center; justify-content: space-between; }
-.accessibility-text-control button { border: 1px solid #b9c9cc; border-radius: 4px; background: #f3f8f9; color: #075264; width: 48px; min-height: 40px; font-weight: 700; }
+.accessibility-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -20px; padding: 20px 16px 20px 20px; background: #075264; color: #fff; }
+.accessibility-panel-eyebrow { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1.8px; margin-bottom: 5px; }
+.accessibility-panel-heading h2 { margin: 0; font-size: 19px; font-weight: 700; color: inherit; }
+.accessibility-panel-heading button { background: #ffffff12; border: 1px solid #ffffff50; border-radius: 50%; color: inherit; font-size: 26px; width: 44px; height: 44px; padding: 0; flex-shrink: 0; line-height: 1; }
+.accessibility-panel > p { margin: 18px 0; color: #52676c; }
+.accessibility-text-control { margin-bottom: 16px; padding: 14px; border: 1px solid #dce5e7; border-radius: 8px; background: #f5f9fa; }
+.accessibility-text-control > span { display: block; margin-bottom: 10px; font-weight: 700; }
+.accessibility-text-control [role='group'] { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.accessibility-text-control button { border: 1px solid #b9c9cc; border-radius: 6px; background: #fff; color: #075264; width: 48px; min-height: 44px; font-weight: 700; font-size: 16px; }
 .accessibility-text-control button:disabled { opacity: .4; cursor: default; }
-.accessibility-option { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 12px; margin-top: 8px; border: 1px solid #cbd9dc; border-radius: 4px; background: #fff; color: #172f34; text-align: left; }
-.accessibility-option span { font-size: 12px; font-weight: 700; }
-.accessibility-option[aria-pressed='true'] { background: #e8f4f3; border-color: #075264; }
-.accessibility-reset { margin-top: 18px; width: 100%; min-height: 40px; background: #075264; color: #fff; border: 1px solid #075264; border-radius: 4px; }
+.accessibility-text-control [role='status'] { font-size: 13px; }
+.accessibility-option { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 12px 14px; margin-top: 8px; border: 1px solid #dce5e7; border-radius: 8px; background: #fff; color: #172f34; text-align: left; }
+.accessibility-switch { min-width: 38px; padding: 3px 8px; border-radius: 20px; background: #edf1f2; color: #4a6065; font-size: 11px; font-weight: 700; text-align: center; }
+.accessibility-option[aria-pressed='true'] { background: #f0f8f6; border-color: #075264; }
+.accessibility-option[aria-pressed='true'] .accessibility-switch { background: #075264; color: #fff; }
+.accessibility-reset { margin-top: 18px; width: 100%; min-height: 44px; background: #fff; color: #075264; border: 1px solid #b9c9cc; border-radius: 6px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-height: 500px) { .accessibility-panel { inset: 12px auto auto 12px; max-height: calc(100dvh - 24px); } }
 html[data-a11y-text='1'] { --a11y-min-text: 18px; }
 html[data-a11y-text='2'] { --a11y-min-text: 20px; }
 html:is([data-a11y-text='1'], [data-a11y-text='2']) :is(main, .site-footer) :is(p, li, label, input, textarea, select, button),
