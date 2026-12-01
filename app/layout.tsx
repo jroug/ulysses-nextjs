@@ -1,6 +1,7 @@
 import './globals.css';
 import type { ReactNode } from 'react';
 import type { Viewport } from 'next';
+import Script from 'next/script';
 import { unstable_rethrow } from 'next/navigation';
 import { getSiteSettings } from '../lib/cms';
 import type { CmsSite } from '../lib/types';
@@ -16,9 +17,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   }
   const cookieId = site?.cookiebot_id;
   const cookieEnabled = site?.cookiebot_enabled && cookieId && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(cookieId);
-  return <html lang="en"><head>
+  return <html lang="en"><body className="site-background">
     {cookieEnabled && <>
-      <script id="ulysses-consent-default" data-cookieconsent="ignore" dangerouslySetInnerHTML={{ __html: `
+      <Script id="ulysses-consent-default" strategy="beforeInteractive" data-cookieconsent="ignore">{ `
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('consent', 'default', {
@@ -28,9 +29,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         });
         gtag('set', 'ads_data_redaction', true);
         gtag('set', 'url_passthrough', false);
-      ` }} />
-      {/* Cookiebot automatic blocking requires a synchronous script before page scripts. */}
-      <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid={cookieId} data-blockingmode="auto" type="text/javascript" />
+      `}</Script>
+      {/* Next.js owns script placement and loading order before hydration. */}
+      <Script id="Cookiebot" strategy="beforeInteractive" src="https://consent.cookiebot.com/uc.js" data-cbid={cookieId} data-blockingmode="auto" type="text/javascript" />
     </>}
-  </head><body className="site-background">{children}</body></html>;
+    {children}</body></html>;
 }
