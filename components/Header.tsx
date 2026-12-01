@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { CmsSite, MenuItem, RenderedImage, SocialLinks as SocialLinkData, SocialPlatform } from '../lib/types';
 import { imageProps } from '../lib/cms';
 import Navigation from './Navigation';
+import MobileScrollHeader from './MobileScrollHeader';
 import Link from 'next/link';
 
 function SocialLinks({ links }: { links?: SocialLinkData }) {
@@ -24,5 +25,6 @@ export default function Header({ site, items }: { site: CmsSite; items: MenuItem
       <Navigation items={items} />
       <SocialLinks links={site.social_links} />
     </header>
+    <MobileScrollHeader items={items} logo={imageProps(site.header_logo, site, site.name) || fallbackLogo} siteName={site.name} />
   </>;
 }

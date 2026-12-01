@@ -1510,3 +1510,14 @@ html[data-a11y-motion='true'] :is(.site-header, .site-shell) *, html[data-a11y-m
     pointer-events: none !important;
   }
 }
+
+/* A separate compact mobile header; the original header remains in the page flow. */
+.mobile-scroll-header { display: none; }
+@media (max-width: 900px) {
+  .mobile-scroll-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1100; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; padding: 8px max(16px, var(--frame)); background: #075264; color: #fff; box-shadow: 0 3px 14px #001b3033; }
+  .mobile-scroll-brand { display: block; width: 100px; flex-shrink: 0; }
+  .mobile-scroll-brand img { width: 100%; height: auto; max-height: 52px; object-fit: contain; }
+  .mobile-scroll-header .menu-toggle { margin-left: auto; padding: 7px 12px; }
+  .mobile-scroll-header .main-nav { left: var(--frame); right: var(--frame); }
+  .mobile-scroll-header .main-nav.is-open { max-height: var(--mobile-menu-height, calc(100svh - 84px)); }
+}
