@@ -1442,7 +1442,7 @@ figcaption {
 .accessibility-trigger:hover::before { background: #003e4e; }
 .accessibility-trigger-label { position: absolute; left: 48px; padding: 6px 11px; border-radius: 4px; background: #075264; color: #fff; font: 13px/1.5 Lato, sans-serif; white-space: nowrap; visibility: hidden; opacity: 0; pointer-events: none; }
 .accessibility-trigger:hover .accessibility-trigger-label, .accessibility-trigger:focus-visible .accessibility-trigger-label { visibility: visible; opacity: 1; }
-.accessibility-panel { position: fixed; inset: auto auto calc(136px + env(safe-area-inset-bottom)) 16px; margin: 0; width: 330px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 160px); overflow: auto; padding: 0 20px 20px; border: 1px solid #d5e0e2; border-radius: 12px; background: #fff; color: #172f34; box-shadow: 0 16px 48px #001b3040; font: 14px/1.5 Lato, sans-serif; }
+.accessibility-panel { position: fixed; inset: auto auto 136px 16px; margin: 0; width: 330px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 160px); overflow: auto; padding: 0 20px 20px; border: 1px solid #d5e0e2; border-radius: 12px; background: #fff; color: #172f34; box-shadow: 0 16px 48px #001b3040; font: 14px/1.5 Lato, sans-serif; }
 .accessibility-panel::backdrop { background: #001b3033; }
 .accessibility-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -20px; padding: 20px 16px 20px 20px; background: #075264; color: #fff; }
 .accessibility-panel-eyebrow { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1.8px; margin-bottom: 5px; }
@@ -1476,14 +1476,14 @@ html[data-a11y-motion='true'] :is(.site-header, .site-shell) *, html[data-a11y-m
 /* The homepage alone has a fixed ESPA strip; keep mobile floating controls above it. */
 @media (max-width: 900px) {
   body:has(.espa-banner) :is(#CookiebotWidget, [is="CookiebotWidget"]) {
-    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+    bottom: 76px !important;
   }
   body:has(.espa-banner) .accessibility-trigger {
-    bottom: calc(136px + env(safe-area-inset-bottom));
+    bottom: 136px;
   }
   body:has(.espa-banner) .accessibility-panel {
-    bottom: calc(192px + env(safe-area-inset-bottom));
-    max-height: calc(100dvh - 216px - env(safe-area-inset-bottom));
+    bottom: 192px;
+    max-height: calc(100dvh - 216px);
   }
 }
 @media (max-width: 900px) and (max-height: 500px) {
