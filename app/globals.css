@@ -1472,3 +1472,23 @@ html[data-a11y-contrast='true'] :is(.site-header, .site-shell) a { color: #ffeb3
 html[data-a11y-contrast='true'] :is(.site-header, .site-shell) button { background: #000 !important; color: #fff !important; border-color: #fff !important; }
 html[data-a11y-motion='true'] { scroll-behavior: auto !important; }
 html[data-a11y-motion='true'] :is(.site-header, .site-shell) *, html[data-a11y-motion='true'] :is(.site-header, .site-shell) *::before, html[data-a11y-motion='true'] :is(.site-header, .site-shell) *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+/* The homepage alone has a fixed ESPA strip; keep mobile floating controls above it. */
+@media (max-width: 900px) {
+  body:has(.espa-banner) :is(#CookiebotWidget, [is="CookiebotWidget"]) {
+    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+  }
+  body:has(.espa-banner) .accessibility-trigger {
+    bottom: calc(136px + env(safe-area-inset-bottom));
+  }
+  body:has(.espa-banner) .accessibility-panel {
+    bottom: calc(192px + env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 216px - env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 900px) and (max-height: 500px) {
+  body:has(.espa-banner) .accessibility-panel {
+    inset: 12px auto auto 12px;
+    max-height: calc(100dvh - 24px);
+  }
+}
