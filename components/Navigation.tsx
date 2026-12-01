@@ -5,12 +5,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { MenuItem } from '../lib/types';
 
-function MenuBranch({ item, pathname, mobileOpen, booking = false }: { item: MenuItem; pathname: string; mobileOpen: boolean; booking?: boolean }) {
+function MenuBranch({ item, pathname, mobileOpen, desktop, booking = false }: { item: MenuItem; pathname: string; mobileOpen: boolean; desktop: boolean; booking?: boolean }) {
   const [expanded, setExpanded] = useState(false);
   const hasChildren = item.children.length > 0;
   const submenuId = `menu-children-${item.id}`;
   const current = item.url.startsWith('/') && !item.url.startsWith('//') && (item.url.split(/[?#]/)[0].replace(/\/$/, '') || '/') === (pathname.replace(/\/$/, '') || '/');
-  const active = expanded && mobileOpen;
+  const keepOpen = !desktop && (item.url.split(/[?#]/)[0].replace(/\/$/, '') === '/the-yachts' || /^(the\s+)?yachts$/i.test(item.title.trim()));
+  const active = mobileOpen && (keepOpen || expanded);
   const rel = [item.rel, item.target === '_blank' ? 'noopener noreferrer' : ''].filter(Boolean).join(' ') || undefined;
 
   return <li className={[hasChildren ? 'has-submenu' : '', active ? 'is-open' : '', booking ? 'header-book-now-item' : '', ...item.classes].filter(Boolean).join(' ')}
@@ -20,10 +21,10 @@ function MenuBranch({ item, pathname, mobileOpen, booking = false }: { item: Men
     onKeyDown={(event) => { if (event.key === 'Escape' && active) { event.stopPropagation(); setExpanded(false); event.currentTarget.querySelector('button')?.focus(); } }}>
     <div className="menu-item-heading">
       <Link className={booking ? 'header-book-now' : undefined} href={item.url || '#'} target={item.target || undefined} rel={rel} aria-current={current ? 'page' : undefined}>{item.title}</Link>
-      {hasChildren && <button className="submenu-toggle" type="button" aria-label={`Toggle ${item.title} submenu`} aria-expanded={active} aria-controls={submenuId} onClick={() => setExpanded(!expanded)}><span aria-hidden="true">▾</span></button>}
+      {hasChildren && !keepOpen && <button className="submenu-toggle" type="button" aria-label={`Toggle ${item.title} submenu`} aria-expanded={active} aria-controls={submenuId} onClick={() => setExpanded(!expanded)}><span aria-hidden="true">▾</span></button>}
     </div>
     {hasChildren && <ul className="submenu" id={submenuId}>
-      {item.children.map((child) => <MenuBranch key={child.id} item={child} pathname={pathname} mobileOpen={active} />)}
+      {item.children.map((child) => <MenuBranch key={child.id} item={child} pathname={pathname} mobileOpen={active} desktop={desktop} />)}
     </ul>}
   </li>;
 }
@@ -57,7 +58,7 @@ export default function Navigation({ items }: { items: MenuItem[] }) {
       onClick={(event) => {
         if (event.target instanceof Element && event.target.closest('a')) setOpen(false);
       }}>
-      <ul>{orderedItems.map((item) => <MenuBranch key={item.id} item={item} pathname={pathname} mobileOpen={desktop || open} booking={item.id === bookingItem?.id} />)}</ul>
+      <ul>{orderedItems.map((item) => <MenuBranch key={item.id} item={item} pathname={pathname} mobileOpen={desktop || open} desktop={desktop} booking={item.id === bookingItem?.id} />)}</ul>
     </nav>
   </div>;
 }

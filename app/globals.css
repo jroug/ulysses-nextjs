@@ -1436,7 +1436,7 @@ figcaption {
 .booking-v2-form .contact-form-error:empty { display: none; }
 
 /* Accessibility control, separated from Cookiebot. */
-.accessibility-trigger { position: fixed; left: max(12px, env(safe-area-inset-left)); bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 1000; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
+.accessibility-trigger { position: fixed; left: 12px; bottom: 70px; z-index: 1000; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
 .accessibility-trigger::before { content: ''; position: absolute; width: 44px; height: 44px; border: 1.5px solid #fff; border-radius: 50%; background: #075264; box-shadow: 0 2px 8px #001c4050; box-sizing: border-box; }
 .accessibility-trigger svg { position: relative; width: 32px; height: 32px; }
 .accessibility-trigger:hover::before { background: #003e4e; }
