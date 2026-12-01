@@ -18,16 +18,28 @@ export default async function ContactPage() {
   const { page, site } = data;
   const contact = site.contact || {};
   const emails = [contact.email, contact.secondary_email].filter((email): email is string => !!email);
+  const hasContactDetails = emails.length > 0 || !!contact.phone || !!contact.address;
   return <>
     <PageHero page={page} site={site} />
-    <section className="contact-page" style={{ backgroundColor: page.acf?.body_background_color || '#ffffff' }}>
-      {(emails.length > 0 || contact.phone || contact.address) && <div className="contact-details">
-        {emails.map((email, index) => <p key={`${index}-${email}`}>Email: <a href={`mailto:${email}`}>{email}</a></p>)}
-        {contact.phone && <p>Phone: <a href={`tel:${contact.phone.replace(/[^+0-9]/g, '')}`}>{contact.phone}</a></p>}
-        {contact.address && <p className="contact-address">Address: {contact.address}</p>}
-      </div>}
-      {page.content?.html && <div className="contact-body" dangerouslySetInnerHTML={{ __html: richText(page.content.html, site, { preserveLinks: true }) }} />}
-      <ContactForm />
+    <section className="contact-page contact-v2-section" aria-label="Contact Ulysses Sailing" style={{ backgroundColor: page.acf?.body_background_color || '#ffffff' }}>
+      {page.content?.html && <div className="contact-v2-intro" dangerouslySetInnerHTML={{ __html: richText(page.content.html, site, { preserveLinks: true }) }} />}
+      <div className={`contact-v2-columns${hasContactDetails ? '' : ' contact-v2-columns-form-only'}`}>
+        {hasContactDetails && <aside className="contact-v2-details" aria-label="Contact details">
+          {emails.length > 0 && <div className="contact-v2-detail">
+            <span className="contact-v2-detail-label">Email</span>
+            {emails.map((email, index) => <a key={`${index}-${email}`} href={`mailto:${email}`}>{email}</a>)}
+          </div>}
+          {contact.phone && <div className="contact-v2-detail">
+            <span className="contact-v2-detail-label">Phone</span>
+            <a href={`tel:${contact.phone.replace(/[^+0-9]/g, '')}`}>{contact.phone}</a>
+          </div>}
+          {contact.address && <div className="contact-v2-detail">
+            <span className="contact-v2-detail-label">Address</span>
+            <p className="contact-address">{contact.address}</p>
+          </div>}
+        </aside>}
+        <div className="contact-v2-form"><ContactForm /></div>
+      </div>
     </section>
   </>;
 }

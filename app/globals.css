@@ -1232,7 +1232,7 @@ figcaption {
   .yacht-dimensions .dimension-row > span:last-child:not(.dimension-dots) { flex-shrink: 1; }
 }
 
-/* Contact visual demo, following the HTML template. */
+/* Shared contact form controls. */
 .contact-page { padding: 55px 24px 65px; }
 .contact-details { text-align: center; margin: 0 auto 55px; }
 .contact-body { max-width: 940px; margin: 0 auto 45px; }
@@ -1380,3 +1380,70 @@ figcaption {
 .form-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .contact-form-error { color: #a12020; }
 .contact-send:disabled { opacity: .65; cursor: wait; }
+
+/* Contact page: contact-proposal-2.html. Existing hero and shared form behavior are retained. */
+.contact-page.contact-v2-section { padding: 65px 24px 80px; }
+.contact-v2-intro { max-width: 1100px; margin: 0 auto 55px; text-align: center; }
+.contact-v2-intro > :last-child { margin-bottom: 0; }
+.contact-v2-columns { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 65px; max-width: 1100px; margin: auto; align-items: start; }
+.contact-v2-details { padding: 26px 20px; background: #f3f8f9; border: 1px solid #dce6e9; border-radius: 3px; text-align: center; }
+.contact-v2-detail { min-width: 0; margin: 0 0 28px; color: #000; }
+.contact-v2-detail:last-child { margin-bottom: 0; }
+.contact-v2-detail-label { display: block; margin-bottom: 12px; color: #00566b; font-size: 13px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+.contact-v2-detail a { display: block; color: #00566b; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+.contact-v2-detail p { margin: 0; }
+.contact-v2-form { min-width: 0; }
+.contact-v2-form .contact-form { margin: 0; max-width: none; }
+.contact-v2-form .contact-form-grid { column-gap: 12px; }
+.contact-v2-form .contact-form-error:empty { display: none; }
+.contact-v2-columns.contact-v2-columns-form-only { grid-template-columns: minmax(0, 1fr); max-width: 940px; }
+@media (max-width: 1000px) {
+  .contact-v2-columns { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 35px; }
+}
+@media (max-width: 760px) {
+  .contact-page.contact-v2-section { padding: 45px 24px 55px; }
+  .contact-v2-intro { margin-bottom: 35px; }
+  .contact-v2-columns { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+  .contact-v2-details { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 30px; }
+  .contact-v2-detail { margin-bottom: 20px; }
+}
+
+/* Book Now: approved second HTML proposal. */
+.book-now-content.booking-v2-content { padding: 65px 24px 80px; }
+.booking-v2-intro { max-width: 940px; margin: 0 auto 35px; text-align: center; }
+.booking-v2-intro p:last-child { margin-bottom: 0; }
+.booking-v2-contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; align-items: center; max-width: 940px; margin: 0 auto 50px; padding: 28px; background: #f3f8f9; border: 1px solid #e1e8e9; border-radius: 4px; text-align: center; }
+.booking-v2-contact h2 { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin: 0 0 12px; color: #075264; }
+.booking-v2-contact a { display: block; color: #075264; overflow-wrap: anywhere; }
+.booking-v2-contact p { margin: 0; }
+.booking-v2-contact .booking-v2-call-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #000; border-color: #000; color: #fff; padding: 12px 24px; text-decoration: none; }
+.booking-v2-call-button svg { width: 18px; height: 18px; flex-shrink: 0; }
+.booking-v2-contact .booking-v2-number { margin-top: 10px; }
+.booking-v2-call-button:hover { opacity: .8; }
+.booking-v2-form { max-width: 940px; }
+.booking-v2-required { text-align: left; font-size: 14px; color: var(--muted); margin: 0 0 25px; }
+.booking-v2-fieldset { border: 0; margin: 0 0 32px; padding: 0; min-width: 0; }
+.booking-v2-fieldset legend { width: 100%; padding: 0 0 12px; margin-bottom: 22px; border-bottom: 1px solid #e1e8e9; text-align: left; font-size: 16px; font-weight: 400; }
+.booking-v2-fieldset input, .booking-v2-fieldset textarea, .booking-v2-fieldset select { margin-top: 8px; }
+.booking-v2-fieldset select { display: block; width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid #bcbfc0; border-radius: 0; background: #fff; color: #303638; font: inherit; }
+.booking-v2-fieldset input[type='date'] { min-width: 0; }
+.booking-v2-fieldset .optional { color: var(--muted); }
+.booking-v2-fieldset .booking-flexible { display: flex; align-items: center; padding-top: 28px; }
+.booking-v2-fieldset .booking-flexible label { display: flex; align-items: center; gap: 10px; }
+.booking-v2-fieldset .booking-flexible input { width: 17px; height: 17px; min-height: 0; padding: 0; margin: 0; accent-color: #075264; }
+.booking-v2-form .contact-send { margin-top: 0; }
+.booking-v2-note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+#booking-status { font-size: 14px; color: var(--muted); margin-top: 14px; }
+#booking-status:empty { display: none; }
+.booking-v2-contact-link { max-width: 940px; margin: 35px auto 0; text-align: center; font-size: 14px; }
+
+@media (max-width: 760px) {
+  .book-now-content.booking-v2-content { padding: 45px 24px 55px; }
+  .booking-v2-contact { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 24px; margin-bottom: 35px; }
+  .booking-v2-contact .booking-v2-call { grid-row: 1; }
+}
+@media (max-width: 700px) { .booking-v2-fieldset .booking-flexible { padding-top: 0; } }
+
+.booking-v2-invitation { max-width: 940px; margin: -15px auto 35px; text-align: center; }
+.book-now-content.booking-v2-content > .contact-form { margin-top: 0; }
+.booking-v2-form .contact-form-error:empty { display: none; }

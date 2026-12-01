@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PageHero from '../../../components/PageHero';
 import ContactForm from '../../../components/ContactForm';
@@ -22,21 +23,20 @@ export default async function BookNowPage() {
 
   return <div className="book-now-page">
     <PageHero page={page} site={site} />
-    <section className="book-now-content" style={{ backgroundColor: page.acf?.body_background_color || '#ffffff' }}>
-      {page.content?.html && <div className="book-now-introduction" dangerouslySetInnerHTML={{ __html: richText(page.content.html, site, { preserveLinks: true }) }} />}
-      {phoneLink && <div className="book-now-call"><a className="button book-now-call-button" href={phoneLink}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
-        Call Now
-      </a></div>}
-      {(emails.length > 0 || contact.phone || contact.address) && <div className="book-now-contact-details">
-        {emails.length > 0 && <div>
-          <h2>Email</h2>
-          {emails.map((email, index) => <a key={`${index}-${email}`} href={`mailto:${email}`}>{email}</a>)}
+    <section className="book-now-content booking-v2-content" style={{ backgroundColor: page.acf?.body_background_color || '#ffffff' }}>
+      {page.content?.html && <div className="booking-v2-intro" dangerouslySetInnerHTML={{ __html: richText(page.content.html, site, { preserveLinks: true }) }} />}
+      <p className="booking-v2-invitation">Complete the form below to ask about availability, or call us to discuss your plans.</p>
+      {(emails.length > 0 || contact.phone || contact.address) && <div className="booking-v2-contact" aria-label="Contact and phone enquiry options">
+        {emails.length > 0 && <div><h2>Email</h2>{emails.map((email, index) => <a key={`${index}-${email}`} href={`mailto:${email}`}>{email}</a>)}</div>}
+        {phoneLink && <div className="booking-v2-call"><h2>Prefer to call?</h2>
+          <a className="button booking-v2-call-button" href={phoneLink} aria-label={`Call Ulysses Sailing on ${contact.phone}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z" /></svg>Call Now
+          </a><a className="booking-v2-number" href={phoneLink}>{contact.phone}</a>
         </div>}
-        {phoneLink && <div><h2>Phone</h2><a href={phoneLink}>{contact.phone}</a></div>}
         {contact.address && <div><h2>Address</h2><p className="contact-address">{contact.address}</p></div>}
       </div>}
       <ContactForm page="/book-now" />
+      <p className="booking-v2-contact-link">For general questions, <Link href="/contact">visit our Contact page</Link>.</p>
     </section>
   </div>;
 }
