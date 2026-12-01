@@ -108,7 +108,7 @@ In **Ulysses → Settings → Cookiebot**, enter the Domain Group ID from `data-
 
 The frontend loads Cookiebot synchronously in the root HTML head with `data-blockingmode="auto"`, before page scripts. Google Consent Mode defaults to denied before Cookiebot loads; Cookiebot sends subsequent consent updates. Custom React consent listeners and manual Analytics loading gates have been removed. The Analytics master switch is preserved. Invalid Cookiebot IDs still prevent Analytics from loading when the CMP is enabled.
 
-Automatic blocking depends on Cookiebot's scan and cookie classifications. Scan the deployed frontend, classify unknown cookies and verify fresh visits, accept, decline, saved consent and withdrawal. Google Consent Mode can allow cookieless measurement when consent is denied; this integration does not promise zero Google requests before consent. Cookie settings reopens the banner. Existing saved on/off settings are preserved.
+Automatic blocking depends on Cookiebot's scan and cookie classifications. Scan the deployed frontend, classify unknown cookies and verify fresh visits, accept, decline, saved consent and withdrawal. Google Consent Mode can allow cookieless measurement when consent is denied; this integration does not promise zero Google requests before consent. Cookiebot’s built-in privacy control reopens the banner; the custom Cookie settings button has been removed. Existing saved on/off settings are preserved.
 
 ## Email-only contact forms
 
