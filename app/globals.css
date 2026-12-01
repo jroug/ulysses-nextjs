@@ -1498,13 +1498,13 @@ html[data-a11y-motion='true'] :is(.site-header, .site-shell) *, html[data-a11y-m
   .site-header:has(.main-nav.is-open) { z-index: 1100; }
   .main-nav.is-open {
     z-index: 1;
-    max-height: calc(100dvh - 100px);
+    max-height: var(--mobile-menu-height, calc(100svh - 100px));
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-padding-bottom: 32px;
-    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    padding-bottom: 40px;
   }
-  body:has(.main-nav.is-open) :is(.accessibility-trigger, #CookiebotWidget, [is="CookiebotWidget"], .back-to-top),
+  body:has(.main-nav.is-open) :is(.accessibility-trigger, #CookiebotWidget, [is="CookiebotWidget"], .back-to-top, .yacht-award),
   body:has(.main-nav.is-open) :is(#CookiebotWidget, [is="CookiebotWidget"]) * {
     visibility: hidden !important;
     pointer-events: none !important;

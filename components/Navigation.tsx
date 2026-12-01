@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { MenuItem } from '../lib/types';
@@ -35,6 +35,33 @@ export default function Navigation({ items }: { items: MenuItem[] }) {
   const pathname = usePathname();
   const container = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (!open || desktop) return;
+    const element = menu.current;
+    if (!element) return;
+    let frame = 0;
+    const viewport = window.visualViewport;
+    const measure = () => {
+      const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+      const available = Math.max(0, Math.floor(bottom - element.getBoundingClientRect().top - 16));
+      element.style.setProperty('--mobile-menu-height', `${available}px`);
+    };
+    const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure); };
+    measure();
+    viewport?.addEventListener('resize', schedule);
+    viewport?.addEventListener('scroll', schedule);
+    window.addEventListener('resize', schedule);
+    window.addEventListener('scroll', schedule, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      viewport?.removeEventListener('resize', schedule);
+      viewport?.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('scroll', schedule);
+      element.style.removeProperty('--mobile-menu-height');
+    };
+  }, [open, desktop]);
   useEffect(() => {
     const media = window.matchMedia('(min-width: 901px)');
     const update = () => { setDesktop(media.matches); setOpen(false); };
@@ -54,7 +81,7 @@ export default function Navigation({ items }: { items: MenuItem[] }) {
   const orderedItems = bookingItem ? [...items.filter((item) => item.id !== bookingItem.id), bookingItem] : items;
   return <div ref={container} className="navigation-wrap">
     <button ref={toggle} className="menu-toggle" type="button" aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>Menu <span aria-hidden="true">☰</span></button>
-    <nav className={`main-nav${open ? ' is-open' : ''}${bookingItem ? ' has-booking-button' : ''}`} id="main-menu" aria-label="Main navigation"
+    <nav ref={menu} className={`main-nav${open ? ' is-open' : ''}${bookingItem ? ' has-booking-button' : ''}`} id="main-menu" aria-label="Main navigation"
       onClick={(event) => {
         if (event.target instanceof Element && event.target.closest('a')) setOpen(false);
       }}>
