@@ -25,7 +25,6 @@ export default async function BookNowPage() {
     <PageHero page={page} site={site} />
     <section className="book-now-content booking-v2-content" style={{ backgroundColor: page.acf?.body_background_color || '#ffffff' }}>
       {page.content?.html && <div className="booking-v2-intro" dangerouslySetInnerHTML={{ __html: richText(page.content.html, site, { preserveLinks: true }) }} />}
-      <p className="booking-v2-invitation">Complete the form below to ask about availability, or call us to discuss your plans.</p>
       {(emails.length > 0 || contact.phone || contact.address) && <div className="booking-v2-contact" aria-label="Contact and phone enquiry options">
         {emails.length > 0 && <div><h2>Email</h2>{emails.map((email, index) => <a key={`${index}-${email}`} href={`mailto:${email}`}>{email}</a>)}</div>}
         {phoneLink && <div className="booking-v2-call"><h2>Prefer to call?</h2>
