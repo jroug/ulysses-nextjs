@@ -1435,10 +1435,10 @@ figcaption {
 .book-now-content.booking-v2-content > .contact-form { margin-top: 0; }
 .booking-v2-form .contact-form-error:empty { display: none; }
 
-/* A 30px visual control with a larger click target, separated from Cookiebot. */
-.accessibility-trigger { position: fixed; left: max(8px, env(safe-area-inset-left)); bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 1000; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
-.accessibility-trigger::before { content: ''; position: absolute; width: 30px; height: 30px; border: 1.5px solid #fff; border-radius: 50%; background: #075264; box-shadow: 0 2px 8px #001c4050; box-sizing: border-box; }
-.accessibility-trigger svg { position: relative; width: 22px; height: 22px; }
+/* Accessibility control, separated from Cookiebot. */
+.accessibility-trigger { position: fixed; left: max(8px, env(safe-area-inset-left)); bottom: calc(65px + env(safe-area-inset-bottom)); z-index: 1000; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
+.accessibility-trigger::before { content: ''; position: absolute; width: 44px; height: 44px; border: 1.5px solid #fff; border-radius: 50%; background: #075264; box-shadow: 0 2px 8px #001c4050; box-sizing: border-box; }
+.accessibility-trigger svg { position: relative; width: 32px; height: 32px; }
 .accessibility-trigger:hover::before { background: #003e4e; }
 .accessibility-trigger-label { position: absolute; left: 48px; padding: 6px 11px; border-radius: 4px; background: #075264; color: #fff; font: 13px/1.5 Lato, sans-serif; white-space: nowrap; visibility: hidden; opacity: 0; pointer-events: none; }
 .accessibility-trigger:hover .accessibility-trigger-label, .accessibility-trigger:focus-visible .accessibility-trigger-label { visibility: visible; opacity: 1; }
