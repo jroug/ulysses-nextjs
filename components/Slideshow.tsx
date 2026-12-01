@@ -15,11 +15,13 @@ export default function Slideshow({ images, title, subtitle, children }: Slidesh
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function updateMotionPreference() { setPlaying(!motion.matches); }
+    function updateMotionPreference() { setPlaying(!motion.matches && document.documentElement.dataset.a11yMotion !== 'true'); }
     updateMotionPreference();
     motion.addEventListener('change', updateMotionPreference);
+    window.addEventListener('ulysses-motion-change', updateMotionPreference);
     return () => {
       motion.removeEventListener('change', updateMotionPreference);
+      window.removeEventListener('ulysses-motion-change', updateMotionPreference);
     };
   }, []);
 

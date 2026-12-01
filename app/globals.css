@@ -1434,3 +1434,33 @@ figcaption {
 .booking-v2-invitation { max-width: 940px; margin: -15px auto 35px; text-align: center; }
 .book-now-content.booking-v2-content > .contact-form { margin-top: 0; }
 .booking-v2-form .contact-form-error:empty { display: none; }
+
+/* Small, first-party accessibility controls; Cookiebot retains its own privacy control. */
+.accessibility-trigger { position: fixed; left: 16px; bottom: 56px; z-index: 1000; display: grid; place-items: center; width: 30px; height: 30px; padding: 4px; border: 1px solid #fff; border-radius: 50%; background: #075264; color: #fff; box-shadow: 0 2px 8px #0004; }
+.accessibility-trigger svg { width: 21px; height: 21px; }
+.accessibility-panel { position: fixed; inset: auto auto 58px 16px; margin: 0; width: 320px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 90px); overflow: auto; padding: 20px; border: 1px solid #cbd9dc; border-radius: 8px; background: #fff; color: #172f34; box-shadow: 0 10px 40px #0003; font: 14px/1.5 Lato, sans-serif; }
+.accessibility-panel::backdrop { background: #001b3033; }
+.accessibility-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.accessibility-panel-heading h2 { margin: 0; font-size: 19px; font-weight: 700; }
+.accessibility-panel-heading button { background: transparent; border: 0; color: inherit; font-size: 26px; width: 36px; height: 36px; padding: 0; }
+.accessibility-panel > p { margin: 8px 0 18px; }
+.accessibility-text-control { margin-bottom: 12px; }
+.accessibility-text-control > span { display: block; margin-bottom: 8px; }
+.accessibility-text-control [role='group'] { display: flex; align-items: center; justify-content: space-between; }
+.accessibility-text-control button { border: 1px solid #b9c9cc; border-radius: 4px; background: #f3f8f9; color: #075264; width: 48px; min-height: 40px; font-weight: 700; }
+.accessibility-text-control button:disabled { opacity: .4; cursor: default; }
+.accessibility-option { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 12px; margin-top: 8px; border: 1px solid #cbd9dc; border-radius: 4px; background: #fff; color: #172f34; text-align: left; }
+.accessibility-option span { font-size: 12px; font-weight: 700; }
+.accessibility-option[aria-pressed='true'] { background: #e8f4f3; border-color: #075264; }
+.accessibility-reset { margin-top: 18px; width: 100%; min-height: 40px; background: #075264; color: #fff; border: 1px solid #075264; border-radius: 4px; }
+html[data-a11y-text='1'] { --a11y-min-text: 18px; }
+html[data-a11y-text='2'] { --a11y-min-text: 20px; }
+html:is([data-a11y-text='1'], [data-a11y-text='2']) :is(main, .site-footer) :is(p, li, label, input, textarea, select, button),
+html:is([data-a11y-text='1'], [data-a11y-text='2']) .main-nav :is(a, button) { font-size: max(1em, var(--a11y-min-text)); }
+html[data-a11y-links='true'] :is(.site-header, .site-shell) a { text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; }
+html[data-a11y-contrast='true'] :is(.site-header, .site-shell),
+html[data-a11y-contrast='true'] :is(.site-header, .site-shell) :is(section, aside, footer, nav, p, h1, h2, h3, label, input, textarea, select, legend, span, blockquote, li, .hero-copy, .booking-v2-contact, .contact-v2-detail) { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+html[data-a11y-contrast='true'] :is(.site-header, .site-shell) a { color: #ffeb3b !important; }
+html[data-a11y-contrast='true'] :is(.site-header, .site-shell) button { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+html[data-a11y-motion='true'] { scroll-behavior: auto !important; }
+html[data-a11y-motion='true'] :is(.site-header, .site-shell) *, html[data-a11y-motion='true'] :is(.site-header, .site-shell) *::before, html[data-a11y-motion='true'] :is(.site-header, .site-shell) *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

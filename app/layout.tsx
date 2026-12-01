@@ -2,6 +2,7 @@ import './globals.css';
 import type { ReactNode } from 'react';
 import type { Viewport } from 'next';
 import Script from 'next/script';
+import AccessibilityTools from '../components/AccessibilityTools';
 import { unstable_rethrow } from 'next/navigation';
 import { getSiteSettings } from '../lib/cms';
 import type { CmsSite } from '../lib/types';
@@ -33,5 +34,5 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       {/* Next.js owns script placement and loading order before hydration. */}
       <Script id="Cookiebot" strategy="beforeInteractive" src="https://consent.cookiebot.com/uc.js" data-cbid={cookieId} data-blockingmode="auto" type="text/javascript" />
     </>}
-    {children}</body></html>;
+    {children}<AccessibilityTools /></body></html>;
 }
