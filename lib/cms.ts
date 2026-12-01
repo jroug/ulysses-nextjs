@@ -16,6 +16,8 @@ async function readJson<T>(file: string): Promise<T> {
 
 const getIndex = cache(() => readJson<CmsIndex>('pages.json'));
 
+export const getSiteSettings = cache(async () => (await getIndex()).site);
+
 export const getSiteData = cache(async () => {
   const index = await getIndex();
   const navigation = await readJson<NavigationData>('navigation.json');

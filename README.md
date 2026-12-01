@@ -85,3 +85,39 @@ Assign your menu under Appearance → Menus → Main Navigation. Saving the menu
 ## Media URLs
 
 Images load directly from WordPress uploads. `CMS_BASE_URL` adjusts exported CMS media URLs for local/production environments. There is no `/media/` proxy rewrite.
+
+## WordPress redirects
+
+Manage exact paths under **Ulysses Redirects** in the headless WordPress admin. Rules support 301/302, external HTTP(S) destinations, enable/disable, and deletion. The initial list includes the five former config redirects. Saving exports `wp-content/data/redirects.json`; **Ulysses → Cache → Regenerate all JSON files** also generates it. Deploy the updated CMS plugin and generate this file before deploying the frontend.
+
+`proxy.ts` reads the export on page requests with no-store caching and a two-second timeout. Missing/unavailable exports allow normal routing; they do not redirect. There is one extra CMS request per page request. Trailing slashes match equally, and source query parameters are carried forward unless the destination includes `?`. Rules apply before page rendering, including existing pages. Assets, API and Next.js internals are excluded. Responses use no-store so newly issued permanent redirects do not lock browsers into old rules. Previously cached permanent redirects may still persist in visitors' browsers.
+
+Validation: `npm run typecheck`, `npm run build`, and `node --experimental-strip-types --test tests/redirects.test.mjs`.
+
+## Google Analytics
+
+WordPress **Ulysses → Settings → Google Analytics → GA4 Measurement ID** controls the ID exported as `site.google_analytics_id` in `pages.json`. The migrated default is `G-SSEL6EZ9Y9`; save Ulysses Options or regenerate Ulysses Cache after updating the plugin. Clear the field and save to disable tracking. Enter only the ID, not script HTML.
+
+Next.js loads the tag after hydration in production mode. Development mode sends no Analytics events. Enable **Enhanced measurement → Page views → Page changes based on browser history events** in this GA4 web stream for client navigation. No manual page-view events are sent. Verify page loads and internal navigation in Analytics Realtime/DebugView after deployment. Cookiebot consent support is described below.
+
+Analytics can also be toggled with **Ulysses → Settings → Google Analytics → Enable Google Analytics**. Uncheck and save to disable tracking while retaining the Measurement ID. The switch defaults to enabled for existing installations; exports include `site.google_analytics_enabled`. Changes take effect on the next full page load after export. Already open pages retain the loaded Google tag until reloaded.
+
+## Cookiebot
+
+In **Ulysses → Settings → Cookiebot**, enter the Domain Group ID from `data-cbid` in the account installation snippet, enable Cookiebot, and save. Cookiebot must authorize the public frontend domain. Banner appearance, text and categories are managed in Cookiebot. The configured default Domain Group ID is `9fec9ae4-d84c-4b93-b51f-d748a439b368`, with Cookiebot enabled. Existing saved settings take precedence.
+
+The frontend loads Cookiebot synchronously in the root HTML head with `data-blockingmode="auto"`, before page scripts. Google Consent Mode defaults to denied before Cookiebot loads; Cookiebot sends subsequent consent updates. Custom React consent listeners and manual Analytics loading gates have been removed. The Analytics master switch is preserved. Invalid Cookiebot IDs still prevent Analytics from loading when the CMP is enabled.
+
+Automatic blocking depends on Cookiebot's scan and cookie classifications. Scan the deployed frontend, classify unknown cookies and verify fresh visits, accept, decline, saved consent and withdrawal. Google Consent Mode can allow cookieless measurement when consent is denied; this integration does not promise zero Google requests before consent. Cookie settings reopens the banner. Existing saved on/off settings are preserved.
+
+## Email-only contact forms
+
+Both `/contact` and `/book-now` submit through Next.js `POST /api/contact` to the authenticated WordPress `POST /wp-json/ulysses/v1/contact` endpoint. Email goes to `dimitris@ulyssessailing.gr`, from `Ulysses Sailing <website@ulyssessailing.gr>`, with visitor email as Reply-To. The thank-you page follows only a successful mail-transport response; SMTP acceptance is not proof of inbox delivery.
+
+Deploy the updated Ulysses Custom Code plugin on the headless CMS first. In **Ulysses → Forms**, copy the private token into the Vercel environment variable `CONTACT_FORM_SECRET`, for each intended deployment environment, then deploy/redeploy Next.js. Keep `CMS_BASE_URL` pointing to the matching WordPress host. Do not copy a local token to production unless the production CMS uses that same token. The token is private, not part of JSON exports, and must never use a `NEXT_PUBLIC_` prefix. Local Next.js `.env.local` is configured with the local WordPress token; restart the dev server to load changes.
+
+The Vercel endpoint enforces same-origin requests, a 20 KB body limit and a honeypot; WordPress validates all fields and independently rejects honeypots and unauthenticated direct requests. Durable rate limiting uses hashed visitor-IP counters (5 attempts per 15 minutes) and a global cap (40 attempts per hour), serialized with MySQL named locks. Limits fail closed if locking is unavailable. This leaves headroom beneath the suggested 50-email hourly mailbox limit. Distributed bots may still exhaust the cap; no CAPTCHA is enabled. Vercel's trusted visitor-IP header is used only when `VERCEL=1`. Local development uses a shared loopback bucket; production outside Vercel must be explicitly configured (`CONTACT_FORM_LOCAL_TEST=1` is for local production testing only, not public hosting).
+
+No enquiries, visitor addresses, subjects or message bodies are saved by this integration. WordPress keeps only expiring HMAC fingerprints, request statuses and rate counters. Identical retries are suppressed for one hour. SMTP failures retain fields in the current browser form for retry; no browser storage is used. SMTP transport is synchronous, with request-scoped WP Mail SMTP email/debug content logs and background queue disabled. Other server/SMTP-provider retention is outside the form integration. Do not enable another plugin that archives outgoing messages.
+
+Validation: `npm run typecheck`, `npm run build`, `node --test tests/contact-api.test.mjs` (Node 24), and local WordPress CLI `wp eval-file wp-content/plugins/ulysses-custom-code/tests/contact-forms.php`. WordPress integration tests intercept all mail: no real email is sent. Verify inbox delivery from both deployed pages after configuring production SMTP and the shared token.

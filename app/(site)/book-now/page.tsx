@@ -36,7 +36,7 @@ export default async function BookNowPage() {
         {phoneLink && <div><h2>Phone</h2><a href={phoneLink}>{contact.phone}</a></div>}
         {contact.address && <div><h2>Address</h2><p className="contact-address">{contact.address}</p></div>}
       </div>}
-      <ContactForm />
+      <ContactForm page="/book-now" />
     </section>
   </div>;
 }

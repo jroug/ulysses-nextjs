@@ -109,6 +109,10 @@ export interface CmsFields {
 }
 
 export interface CmsSite {
+  cookiebot_enabled?: boolean;
+  cookiebot_id?: string;
+  google_analytics_enabled?: boolean;
+  google_analytics_id?: string;
   name: string;
   language?: string;
   wordpress_url: string;

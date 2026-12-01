@@ -9,25 +9,19 @@ interface SlideshowProps { images: RenderedImage[]; title?: string | null; subti
 export default function Slideshow({ images, title, subtitle, children }: SlideshowProps) {
   const hero = useRef<HTMLElement>(null);
   const [playing, setPlaying] = useState(false);
-  const [started, setStarted] = useState(false);
   const [current, setCurrent] = useState(0);
   const [previous, setPrevious] = useState<number | null>(null);
   const [loaded, setLoaded] = useState([0]);
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function start(event: Event) {
-      if (motion.matches || (event.target instanceof Element && event.target.closest('.slideshow-pause'))) return;
-      setStarted(true); setPlaying(true);
-    }
-    function stop() { setPlaying(false); }
-    if (!started) ['pointerdown', 'keydown', 'scroll'].forEach((name) => window.addEventListener(name, start, { passive: true, once: true }));
-    motion.addEventListener('change', stop);
+    function updateMotionPreference() { setPlaying(!motion.matches); }
+    updateMotionPreference();
+    motion.addEventListener('change', updateMotionPreference);
     return () => {
-      ['pointerdown', 'keydown', 'scroll'].forEach((name) => window.removeEventListener(name, start));
-      motion.removeEventListener('change', stop);
+      motion.removeEventListener('change', updateMotionPreference);
     };
-  }, [started]);
+  }, []);
 
   useEffect(() => {
     if (!playing || images.length < 2) return;
@@ -56,6 +50,6 @@ export default function Slideshow({ images, title, subtitle, children }: Slidesh
     </div>
     <div className="hero-copy"><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}{children}</div>
     {images.length > 1 && <button type="button" className="slideshow-pause" aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} aria-pressed={!playing}
-      onClick={() => { setStarted(true); setPlaying((value) => !value); }}>{playing ? 'Pause' : 'Play'}</button>}
+      onClick={() => setPlaying((value) => !value)}>{playing ? 'Pause' : 'Play'}</button>}
   </section>;
 }

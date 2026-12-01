@@ -14,7 +14,7 @@ export default function ThankYouPage() {
     </svg>
     <h1 id="thank-you-title">Thank you!</h1>
     <p>Thank you for your interest in Ulysses Sailing.</p>
-    <p className="contact-preview-note">This is a demo confirmation. Your message has not been sent yet.</p>
+    <p className="contact-preview-note">Your enquiry has been submitted. We will get back to you as soon as possible.</p>
     <Link className="button" href="/">Return to homepage</Link>
   </section>;
 }

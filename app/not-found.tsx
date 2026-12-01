@@ -2,6 +2,7 @@ import NotFoundContent from '../components/NotFoundContent';
 import { unstable_rethrow } from 'next/navigation';
 import type { Metadata } from 'next';
 import type { CmsSite, MenuItem } from '../lib/types';
+import ConsentTracking from '../components/ConsentTracking';
 import Header from '../components/Header';
 import { getSiteData } from '../lib/cms';
 
@@ -26,6 +27,7 @@ export default async function NotFound() {
     console.error('Unable to load the 404 header from the CMS:', error);
   }
   return <div className="not-found-layout">
+    <ConsentTracking cookiebotEnabled={site.cookiebot_enabled} cookiebotId={site.cookiebot_id} enabled={site.google_analytics_enabled} measurementId={site.google_analytics_id} />
     <Header site={site} items={items} />
     <main id="content" className="not-found-page">
       <NotFoundContent />
