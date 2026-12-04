@@ -1441,9 +1441,9 @@ figcaption {
 }
 
 /* Accessibility control, separated from Cookiebot. */
-.accessibility-trigger { position: fixed; left: 12px; bottom: 70px; z-index: 1000; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
-.accessibility-trigger::before { content: ''; position: absolute; width: 44px; height: 44px; border: 1.5px solid #fff; border-radius: 50%; background: #075264; box-shadow: 0 2px 8px #001c4050; box-sizing: border-box; }
-.accessibility-trigger svg { position: relative; width: 32px; height: 32px; }
+.accessibility-trigger { position: fixed; left: 14px; bottom: 70px; z-index: 1000; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
+.accessibility-trigger::before { content: ''; position: absolute; width: 36px; height: 36px; border: 1.5px solid #fff; border-radius: 50%; background: #075264; box-shadow: 0 2px 8px #001c4050; box-sizing: border-box; }
+.accessibility-trigger svg { position: relative; width: 25px; height: 25px; }
 .accessibility-trigger:hover::before { background: #003e4e; }
 .accessibility-trigger-label { position: absolute; left: 48px; padding: 6px 11px; border-radius: 4px; background: #075264; color: #fff; font: 13px/1.5 Lato, sans-serif; white-space: nowrap; visibility: hidden; opacity: 0; pointer-events: none; }
 .accessibility-trigger:hover .accessibility-trigger-label, .accessibility-trigger:focus-visible .accessibility-trigger-label { visibility: visible; opacity: 1; }
