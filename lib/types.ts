@@ -109,6 +109,8 @@ export interface CmsFields {
 }
 
 export interface CmsSite {
+  consent_provider?: 'none' | 'cookiebot' | 'cookieyes';
+  cookieyes_id?: string;
   cookiebot_enabled?: boolean;
   cookiebot_id?: string;
   google_analytics_enabled?: boolean;

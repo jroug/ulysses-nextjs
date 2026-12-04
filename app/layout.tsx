@@ -1,4 +1,5 @@
 import './globals.css';
+import { consentConfig } from '../lib/consent';
 import type { ReactNode } from 'react';
 import type { Viewport } from 'next';
 import Script from 'next/script';
@@ -14,12 +15,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   try { site = await getSiteSettings(); }
   catch (error) {
     unstable_rethrow(error);
-    console.error('Unable to load Cookiebot settings:', error instanceof Error ? error.message : 'Unknown error');
+    console.error('Unable to load cookie consent settings:', error instanceof Error ? error.message : 'Unknown error');
   }
-  const cookieId = site?.cookiebot_id;
-  const cookieEnabled = site?.cookiebot_enabled && cookieId && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(cookieId);
+  const { provider, id, valid } = consentConfig(site);
   return <html lang="en"><body className="site-background">
-    {cookieEnabled && <>
+    {valid && <>
       <Script id="ulysses-consent-default" strategy="beforeInteractive" data-cookieconsent="ignore">{ `
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -32,7 +32,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         gtag('set', 'url_passthrough', false);
       `}</Script>
       {/* Next.js owns script placement and loading order before hydration. */}
-      <Script id="Cookiebot" strategy="beforeInteractive" src="https://consent.cookiebot.com/uc.js" data-cbid={cookieId} data-blockingmode="auto" type="text/javascript" />
+      {provider === 'cookiebot'
+        ? <Script id="Cookiebot" strategy="beforeInteractive" src="https://consent.cookiebot.com/uc.js" data-cbid={id} data-blockingmode="auto" type="text/javascript" />
+        : <Script id="cookieyes" strategy="beforeInteractive" src={`https://cdn-cookieyes.com/client_data/${id}/script.js`} type="text/javascript" />}
     </>}
     {children}<AccessibilityTools /></body></html>;
 }

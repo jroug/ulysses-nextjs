@@ -102,13 +102,15 @@ Next.js loads the tag after hydration in production mode. Development mode sends
 
 Analytics can also be toggled with **Ulysses → Settings → Google Analytics → Enable Google Analytics**. Uncheck and save to disable tracking while retaining the Measurement ID. The switch defaults to enabled for existing installations; exports include `site.google_analytics_enabled`. Changes take effect on the next full page load after export. Already open pages retain the loaded Google tag until reloaded.
 
-## Cookiebot
+## Cookie consent: Cookiebot or CookieYes
 
-In **Ulysses → Settings → Cookiebot**, enter the Domain Group ID from `data-cbid` in the account installation snippet, enable Cookiebot, and save. Cookiebot must authorize the public frontend domain. Banner appearance, text and categories are managed in Cookiebot. The configured default Domain Group ID is `9fec9ae4-d84c-4b93-b51f-d748a439b368`, with Cookiebot enabled. Existing saved settings take precedence.
+In **Ulysses → Settings → Cookie consent**, select **Cookiebot**, **CookieYes**, or **Disabled**, then save. Only the selected provider loads. Existing installations retain their saved Cookiebot enabled/disabled behavior until a provider is selected. Both providers' IDs are retained when switching. Settings changes regenerate the CMS JSON export; deploy the updated CMS plugin and frontend together.
 
-The frontend loads Cookiebot via `next/script` with `strategy="beforeInteractive"` in the root layout body and `data-blockingmode="auto"`. Next.js manages its placement and execution order before hydration. Google Consent Mode defaults to denied before Cookiebot loads; Cookiebot sends subsequent consent updates. Custom React consent listeners and manual Analytics loading gates have been removed. The Analytics master switch is preserved. Invalid Cookiebot IDs still prevent Analytics from loading when the CMP is enabled.
+Cookiebot uses the Domain Group ID from `data-cbid` and automatic blocking (`data-blockingmode="auto"`). CookieYes uses the website key from `client_data/KEY/script.js`; the supplied default key is `d7bd65fe46346f32da1a81777fc7845e`. Banner appearance, text, categories and the built-in privacy/revisit control are managed in the selected provider dashboard. Authorize the public frontend domain and complete a scan, classifying unknown cookies. In CookieYes enable automatic blocking and **Support GCM** (Google Consent Mode). Leave **Allow Google tags to fire before consent** off if Google tags should be blocked until consent.
 
-Automatic blocking depends on Cookiebot's scan and cookie classifications. Scan the deployed frontend, classify unknown cookies and verify fresh visits, accept, decline, saved consent and withdrawal. Google Consent Mode can allow cookieless measurement when consent is denied; this integration does not promise zero Google requests before consent. Cookiebot’s built-in privacy control reopens the banner; the custom Cookie settings button has been removed. Existing saved on/off settings are preserved.
+The selected CMP loads via `next/script` with `strategy="beforeInteractive"` in the root layout. Google Consent Mode defaults to denied before it loads; the provider sends subsequent consent updates. The Analytics master switch is preserved. Invalid IDs for an enabled CMP prevent Analytics from loading. With the CMP disabled, Analytics follows its own master switch.
+
+Verify fresh visits, accept, decline, saved consent, withdrawal and client navigation on the deployed frontend, including Analytics and YouTube. Automatic blocking depends on the selected provider's scan and classifications. Google Consent Mode can allow cookieless measurement when consent is denied; this integration does not promise zero Google requests before consent. Changing providers does not migrate visitors' saved consent.
 
 ## Email-only contact forms
 

@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const { site, navigation } = await getSiteData();
   return <>
-    <ConsentTracking cookiebotEnabled={site.cookiebot_enabled} cookiebotId={site.cookiebot_id} enabled={site.google_analytics_enabled} measurementId={site.google_analytics_id} />
+    <ConsentTracking site={site} enabled={site.google_analytics_enabled} measurementId={site.google_analytics_id} />
     <Header site={site} items={navigation.items} />
     <div className="site-shell">
       <main id="content">{children}</main>

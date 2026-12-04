@@ -27,7 +27,7 @@ export default async function NotFound() {
     console.error('Unable to load the 404 header from the CMS:', error);
   }
   return <div className="not-found-layout">
-    <ConsentTracking cookiebotEnabled={site.cookiebot_enabled} cookiebotId={site.cookiebot_id} enabled={site.google_analytics_enabled} measurementId={site.google_analytics_id} />
+    <ConsentTracking site={site} enabled={site.google_analytics_enabled} measurementId={site.google_analytics_id} />
     <Header site={site} items={items} />
     <main id="content" className="not-found-page">
       <NotFoundContent />

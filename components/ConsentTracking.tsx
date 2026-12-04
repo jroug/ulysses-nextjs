@@ -1,11 +1,13 @@
 import GoogleAnalytics from './GoogleAnalytics';
+import { consentConfig } from '../lib/consent';
+import type { CmsSite } from '../lib/types';
 
-export default function ConsentTracking({ measurementId, enabled = true, cookiebotEnabled = false, cookiebotId }: {
-  measurementId?: string; enabled?: boolean; cookiebotEnabled?: boolean; cookiebotId?: string;
+export default function ConsentTracking({ measurementId, enabled = true, site }: {
+  measurementId?: string; enabled?: boolean; site: CmsSite;
 }) {
-  const validId = !!cookiebotId && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(cookiebotId);
-  // Cookiebot loads synchronously in the root head and owns blocking and consent updates.
+  const { provider, valid } = consentConfig(site);
+  // The selected CMP owns automatic blocking and consent updates.
   // A misconfigured enabled CMP must not enable Analytics.
-  if (cookiebotEnabled && !validId) return null;
+  if (provider !== 'none' && !valid) return null;
   return <GoogleAnalytics measurementId={measurementId} enabled={enabled} />;
 }
