@@ -1435,6 +1435,11 @@ figcaption {
 .book-now-content.booking-v2-content > .contact-form { margin-top: 0; }
 .booking-v2-form .contact-form-error:empty { display: none; }
 
+/* Preserve CookieYes toggle sizing against global input styles. */
+.cky-switch input[type="checkbox"] {
+  min-height: auto !important;
+}
+
 /* Accessibility control, separated from Cookiebot. */
 .accessibility-trigger { position: fixed; left: 12px; bottom: 70px; z-index: 1000; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
 .accessibility-trigger::before { content: ''; position: absolute; width: 44px; height: 44px; border: 1.5px solid #fff; border-radius: 50%; background: #075264; box-shadow: 0 2px 8px #001c4050; box-sizing: border-box; }
