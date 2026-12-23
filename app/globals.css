@@ -1488,6 +1488,18 @@ figcaption {
   min-height: auto !important;
 }
 
+@media (max-width: 900px) {
+  .cky-revisit-bottom-left {
+     bottom: 48px !important;
+     left: 8px !important;
+  }
+  body:has(.espa-banner) .cky-revisit-bottom-left {
+    bottom: 48px !important;
+    left: 8px !important;
+  }
+  
+}
+
 /* Accessibility control, separated from Cookiebot. */
 .accessibility-trigger { position: fixed; left: 14px; bottom: 70px; z-index: 1000; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
 .accessibility-trigger::before { content: ''; position: absolute; width: 36px; height: 36px; border: 1.5px solid #fff; border-radius: 50%; background: #075264; box-shadow: 0 2px 8px #001c4050; box-sizing: border-box; }
@@ -1532,7 +1544,7 @@ html[data-a11y-motion='true'] :is(.site-header, .site-shell) *, html[data-a11y-m
     bottom: 76px !important;
   }
   body:has(.espa-banner) .accessibility-trigger {
-    bottom: 136px;
+    bottom: 85px;
   }
   body:has(.espa-banner) .accessibility-panel {
     bottom: 192px;
