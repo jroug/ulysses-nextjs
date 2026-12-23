@@ -125,6 +125,7 @@ export interface CmsSite {
   espa_pdf_url?: string;
   contact?: { email?: string; secondary_email?: string; phone?: string; address?: string };
   social_links?: SocialLinks;
+  whatsapp_link?: string;
   frontend?: { base_url: string; domain_name: string };
 }
 

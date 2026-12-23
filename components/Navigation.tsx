@@ -15,8 +15,8 @@ function MenuBranch({ item, pathname, mobileOpen, desktop, idPrefix, booking = f
   const rel = [item.rel, item.target === '_blank' ? 'noopener noreferrer' : ''].filter(Boolean).join(' ') || undefined;
 
   return <li className={[hasChildren ? 'has-submenu' : '', active ? 'is-open' : '', booking ? 'header-book-now-item' : '', ...item.classes].filter(Boolean).join(' ')}
-    onMouseEnter={() => { if (window.matchMedia('(min-width: 901px)').matches) setExpanded(true); }}
-    onMouseLeave={() => { if (window.matchMedia('(min-width: 901px)').matches) setExpanded(false); }}
+    onMouseEnter={() => { if (desktop) setExpanded(true); }}
+    onMouseLeave={() => { if (desktop) setExpanded(false); }}
     onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false); }}
     onKeyDown={(event) => { if (event.key === 'Escape' && active) { event.stopPropagation(); setExpanded(false); event.currentTarget.querySelector('button')?.focus(); } }}>
     <div className="menu-item-heading">
@@ -64,7 +64,7 @@ export default function Navigation({ items, idPrefix = 'main' }: { items: MenuIt
     };
   }, [open, desktop]);
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 901px)');
+    const media = window.matchMedia('(width > 1070px)');
     const update = () => { setDesktop(media.matches); setOpen(false); };
     update(); media.addEventListener('change', update);
     function close(event: MouseEvent | KeyboardEvent) {
@@ -84,7 +84,7 @@ export default function Navigation({ items, idPrefix = 'main' }: { items: MenuIt
   const orderedItems = bookingItem ? [...items.filter((item) => item.id !== bookingItem.id), bookingItem] : items;
   return <div ref={container} className="navigation-wrap">
     <button ref={toggle} className="menu-toggle" type="button" aria-expanded={open} aria-controls={menuId} onClick={() => setOpen(!open)}>Menu <span aria-hidden="true">☰</span></button>
-    <nav ref={menu} className={`main-nav${open ? ' is-open' : ''}${bookingItem ? ' has-booking-button' : ''}`} id={menuId} aria-label={idPrefix === 'main' ? 'Main navigation' : 'Mobile scroll navigation'}
+    <nav ref={menu} className={`main-nav${open ? ' is-open' : ''}${bookingItem ? ' has-booking-button' : ''}`} id={menuId} aria-label={idPrefix === 'main' ? 'Main navigation' : 'Sticky navigation'}
       onClick={(event) => {
         if (event.target instanceof Element && event.target.closest('a')) setOpen(false);
       }}>

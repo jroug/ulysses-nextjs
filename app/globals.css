@@ -538,6 +538,43 @@ figcaption {
   z-index: 75
 }
 
+.header-social {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(16px, calc(8vw - 100px), 72px);
+}
+
+.mobile-whatsapp { display: none; }
+
+.whatsapp-button {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(#006d13, #157d22);
+  color: #fff;
+  box-shadow: 0 2px 8px #001c4050;
+}
+
+.whatsapp-button svg {
+  width: 30px;
+  height: 30px;
+}
+
+.whatsapp-button:hover,
+.whatsapp-button:focus-visible {
+  background: linear-gradient(#00590f, #11681c);
+  color: #fff;
+}
+
+.whatsapp-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
 .lightbox {
   width: 96vw;
   max-width: 1500px;
@@ -638,7 +675,7 @@ figcaption {
   }
 }
 
-@media (max-width:900px) {
+@media (max-width: 1070px) {
   .site-header {
     min-height: 100px
   }
@@ -656,9 +693,7 @@ figcaption {
     margin-left: 12px
   }
 
-  .social-links {
-    display: none
-  }
+  .header-social { display: none; }
 
   .main-nav {
     display: none;
@@ -702,6 +737,9 @@ figcaption {
     display: block
   }
 
+}
+
+@media (max-width: 900px) {
   .hero-copy p {
     max-width: 520px;
     font-size: 14px
@@ -881,7 +919,6 @@ figcaption {
 .social-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; min-height: 28px; }
 
 .navigation-wrap { display: contents; }
-@media (max-width:900px) { .navigation-wrap { display: contents; } }
 
 
 /* Match the original site's fixed funding strip and responsive side margins. */
@@ -947,7 +984,7 @@ figcaption {
 .main-nav .has-submenu:not(.is-open) > .submenu { display: none; }
 .main-nav .has-submenu.is-open > .submenu { display: block; }
 .main-nav .submenu .submenu { top: 0; left: 100%; }
-@media (max-width: 900px) {
+@media (max-width: 1070px) {
   .menu-item-heading { justify-content: space-between; }
   .main-nav .submenu .submenu { position: static; }
 }
@@ -1186,7 +1223,7 @@ figcaption {
 }
 
 /* Desktop submenus open on hover or keyboard focus without an arrow. */
-@media (min-width: 901px) {
+@media (width > 1070px) {
   .menu-item-heading .submenu-toggle { display: none; }
 }
 
@@ -1304,22 +1341,33 @@ figcaption {
 }
 
 /* The Book Now WordPress menu item becomes the header call to action. */
-.main-nav .header-book-now { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border: 1px solid #ffffff80; background: #075264; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; white-space: nowrap; box-shadow: 0 3px 12px #00101c26; transition: background-color 180ms ease, border-color 180ms ease; }
+.main-nav .header-book-now { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border: 1px solid #ffffff80; background: #064757; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; white-space: nowrap; box-shadow: 0 3px 12px #00101c26; transition: background-color 180ms ease, border-color 180ms ease; }
 .main-nav .header-book-now:hover,
 .main-nav .header-book-now:focus-visible,
 .main-nav .header-book-now[aria-current='page'] { background: #043b49; border-color: #fff; color: #fff; }
-@media (min-width: 901px) {
-  .main-nav.has-booking-button { flex: 1; min-width: 0; }
-  .main-nav.has-booking-button > ul { width: 100%; }
-  .main-nav.has-booking-button > ul > li:first-child:not(.header-book-now-item) { margin-left: auto; }
-  .header-book-now-item { margin-left: auto; padding-left: 24px; }
+@media (width > 1070px) {
+  :is(.site-header, .scroll-header) .main-nav > ul { justify-content: center; }
+  .header-book-now-item { padding-inline-start: 24px; }
 }
-@media (min-width: 901px) and (max-width: 1350px) {
+@media (min-width: 1151px) {
+  :is(.site-header, .scroll-header) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  :is(.site-header, .scroll-header) .main-nav { grid-column: 2; }
+  :is(.site-header, .scroll-header) .header-social { grid-column: 3; }
+}
+@media (width > 1070px) and (max-width: 1350px) {
+  .header-social { gap: 12px; }
+}
+@media (width > 1070px) and (max-width: 1350px) {
   .main-nav.has-booking-button > ul { gap: 16px; }
-  .header-book-now-item { padding-left: 8px; }
+  .header-book-now-item { padding-inline-start: 8px; }
   .main-nav .header-book-now { padding: 11px 16px; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1070px) {
   .header-book-now-item { margin-top: 18px; padding-top: 18px; border-top: 1px solid #ffffff30; }
   .header-book-now-item .menu-item-heading { display: block; }
   .main-nav .header-book-now { display: flex; width: 100%; padding: 14px 20px; }
@@ -1499,7 +1547,7 @@ html[data-a11y-motion='true'] :is(.site-header, .site-shell) *, html[data-a11y-m
 }
 
 /* Keep the expanded mobile navigation above page decorations and floating controls. */
-@media (max-width: 900px) {
+@media (max-width: 1070px) {
   .site-header:has(.main-nav.is-open) { z-index: 1100; }
   .main-nav.is-open {
     z-index: 1;
@@ -1516,13 +1564,41 @@ html[data-a11y-motion='true'] :is(.site-header, .site-shell) *, html[data-a11y-m
   }
 }
 
-/* A separate compact mobile header; the original header remains in the page flow. */
-.mobile-scroll-header { display: none; }
-@media (max-width: 900px) {
-  .mobile-scroll-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1100; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; padding: 8px max(16px, var(--frame)); background: #075264; color: #fff; box-shadow: 0 3px 14px #001b3033; }
-  .mobile-scroll-brand { display: block; width: 100px; flex-shrink: 0; }
-  .mobile-scroll-brand img { width: 100%; height: auto; max-height: 52px; object-fit: contain; }
-  .mobile-scroll-header .menu-toggle { margin-left: auto; padding: 7px 12px; }
-  .mobile-scroll-header .main-nav { left: var(--frame); right: var(--frame); }
-  .mobile-scroll-header .main-nav.is-open { max-height: var(--mobile-menu-height, calc(100svh - 84px)); }
+/* The compact header appears after the main header scrolls out of view. */
+.scroll-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding: 8px max(16px, var(--frame));
+  background: #075264;
+  color: #fff;
+  box-shadow: 0 3px 14px #001b3033;
+}
+
+.scroll-brand { display: block; width: 100px; flex-shrink: 0; }
+.scroll-brand img { width: 100%; height: auto; max-height: 52px; object-fit: contain; }
+.scroll-header .menu-toggle { margin-inline-start: auto; padding: 7px 12px; }
+.mobile-whatsapp + .navigation-wrap .menu-toggle { margin-inline-start: 0; flex-shrink: 0; }
+.scroll-header .main-nav { left: var(--frame); right: var(--frame); }
+.scroll-header .main-nav.is-open {
+  max-height: var(--mobile-menu-height, calc(100svh - 84px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-bottom: 32px;
+  padding-bottom: 40px;
+}
+
+@media (max-width: 1070px) {
+  .site-header:has(> .mobile-whatsapp) { gap: 12px; }
+  .site-header:has(> .mobile-whatsapp) .brand { flex-shrink: 1; min-width: 0; }
+  .mobile-whatsapp { display: block; margin-inline-start: auto; }
+}
+
+@media (min-width: 1151px) {
+  .scroll-header { display: grid; }
 }

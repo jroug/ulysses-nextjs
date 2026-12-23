@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { CmsSite, MenuItem, RenderedImage, SocialLinks as SocialLinkData, SocialPlatform } from '../lib/types';
 import { imageProps } from '../lib/cms';
 import Navigation from './Navigation';
-import MobileScrollHeader from './MobileScrollHeader';
+import ScrollHeader from './ScrollHeader';
 import Link from 'next/link';
 
 function SocialLinks({ links }: { links?: SocialLinkData }) {
@@ -16,15 +16,22 @@ function SocialLinks({ links }: { links?: SocialLinkData }) {
 
 const fallbackLogo: RenderedImage = { src: '/assets/images/placeholder.svg', alt: 'Logo placeholder', width: 214, height: 106 };
 
-export default function Header({ site, items }: { site: CmsSite; items: MenuItem[] }) {
+export default function Header({ site, items, whatsapp }: { site: CmsSite; items: MenuItem[]; whatsapp?: ReactNode }) {
+  const social = (
+    <div className="header-social">
+      <SocialLinks links={site.social_links} />
+      {whatsapp}
+    </div>
+  );
 
   return <>
     <a className="skip-link" href="#content">Skip to content</a>
     <header className="site-header" id="top">
       <Link className="brand" href="/" aria-label={`${site.name} home`}><img {...(imageProps(site.header_logo, site, site.name) || fallbackLogo)} /></Link>
+      {whatsapp && <div className="mobile-whatsapp">{whatsapp}</div>}
       <Navigation items={items} />
-      <SocialLinks links={site.social_links} />
+      {social}
     </header>
-    <MobileScrollHeader items={items} logo={imageProps(site.header_logo, site, site.name) || fallbackLogo} siteName={site.name} />
+    <ScrollHeader items={items} logo={imageProps(site.header_logo, site, site.name) || fallbackLogo} siteName={site.name} whatsapp={whatsapp} social={social} />
   </>;
 }
