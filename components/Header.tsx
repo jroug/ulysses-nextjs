@@ -19,8 +19,8 @@ const fallbackLogo: RenderedImage = { src: '/assets/images/placeholder.svg', alt
 export default function Header({ site, items, whatsapp }: { site: CmsSite; items: MenuItem[]; whatsapp?: ReactNode }) {
   const social = (
     <div className="header-social">
-      <SocialLinks links={site.social_links} />
       {whatsapp}
+      <SocialLinks links={site.social_links} />
     </div>
   );
 
