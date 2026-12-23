@@ -717,7 +717,7 @@ figcaption {
   .main-nav a,
   .submenu-toggle {
     font-size: 14px;
-    padding: 10px 0
+    padding: 9px 0
   }
 
   .main-nav .submenu {
@@ -1486,6 +1486,10 @@ figcaption {
 /* Preserve CookieYes toggle sizing against global input styles. */
 .cky-switch input[type="checkbox"] {
   min-height: auto !important;
+}
+
+.cky-btn-revisit-wrapper {
+  z-index: 1000 !important;
 }
 
 @media (max-width: 900px) {
