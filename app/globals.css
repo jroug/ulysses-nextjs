@@ -1490,12 +1490,11 @@ figcaption {
 
 @media (max-width: 900px) {
   .cky-revisit-bottom-left {
-     bottom: 48px !important;
-     left: 8px !important;
+     bottom: 20px !important;
+     left: 19px !important;
   }
   body:has(.espa-banner) .cky-revisit-bottom-left {
-    bottom: 48px !important;
-    left: 8px !important;
+    bottom: 55px !important;
   }
   
 }
